@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Summit Public Schools - School Health Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="sidebar">
+        <div class="logo">
+            <div class="logo-icon">S</div>
+            <span class="logo-text">Summit Schools</span>
+        </div>
+        <ul class="nav-menu">
+            <li class="nav-item active" data-view="state">
+                <span class="nav-icon">📊</span>
+                <span class="nav-label">State Dashboard</span>
+            </li>
+            <li class="nav-item" data-view="initiatives">
+                <span class="nav-icon">🎯</span>
+                <span class="nav-label">Priorities & Initiatives</span>
+            </li>
+        </ul>
+        <div class="nav-divider"></div>
+        <div class="school-filter">
+            <label class="filter-label">Filter by School</label>
+            <select id="schoolFilter" class="school-select">
+                <option value="all">All Schools</option>
+                <optgroup label="California">
+                    <option value="prep">Summit Prep</option>
+                    <option value="shasta">Summit Shasta</option>
+                    <option value="tahoma">Summit Tahoma</option>
+                    <option value="k2">Summit K2</option>
+                    <option value="tamalpais">Summit Tamalpais</option>
+                </optgroup>
+                <optgroup label="Washington">
+                    <option value="atlas">Summit Atlas</option>
+                    <option value="sierra">Summit Sierra</option>
+                </optgroup>
+            </select>
+        </div>
+        <div class="sidebar-footer">
+            <div class="last-updated">Last updated: Mar 24, 2026</div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <!-- State Dashboard View -->
+        <div id="stateView" class="dashboard-view active">
+            <header class="page-header">
+                <div class="header-content">
+                    <h1>State Report Card Dashboard</h1>
+                    <p class="header-subtitle">California Dashboard & Washington OSPI metrics across all Summit schools</p>
+                </div>
+                <div class="header-actions">
+                    <select id="yearSelect" class="year-select">
+                        <option value="2025-26" selected>2025-26</option>
+                        <option value="2024-25">2024-25</option>
+                        <option value="2023-24">2023-24</option>
+                    </select>
+                    <button class="btn-export">Export Report</button>
+                </div>
+            </header>
+
+            <!-- Network Summary Cards -->
+            <section class="summary-section">
+                <h2 class="section-title">Network Overview</h2>
+                <div class="summary-cards">
+                    <div class="summary-card">
+                        <div class="card-header">
+                            <span class="card-icon ela">ELA</span>
+                            <span class="card-trend positive">+2.3%</span>
+                        </div>
+                        <div class="card-value">54.2%</div>
+                        <div class="card-label">Met or Exceeded Standard</div>
+                        <div class="card-comparison">State Avg: 47.1%</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="card-header">
+                            <span class="card-icon math">Math</span>
+                            <span class="card-trend negative">-1.1%</span>
+                        </div>
+                        <div class="card-value">38.7%</div>
+                        <div class="card-label">Met or Exceeded Standard</div>
+                        <div class="card-comparison">State Avg: 34.6%</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="card-header">
+                            <span class="card-icon grad">Grad</span>
+                            <span class="card-trend positive">+0.8%</span>
+                        </div>
+                        <div class="card-value">94.1%</div>
+                        <div class="card-label">4-Year Graduation Rate</div>
+                        <div class="card-comparison">State Avg: 87.3%</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="card-header">
+                            <span class="card-icon attendance">Attend</span>
+                            <span class="card-trend positive">-3.2%</span>
+                        </div>
+                        <div class="card-value">12.4%</div>
+                        <div class="card-label">Chronic Absenteeism</div>
+                        <div class="card-comparison">State Avg: 26.2%</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="card-header">
+                            <span class="card-icon college">C/C</span>
+                            <span class="card-trend positive">+4.1%</span>
+                        </div>
+                        <div class="card-value">67.8%</div>
+                        <div class="card-label">College/Career Ready</div>
+                        <div class="card-comparison">State Avg: 46.9%</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="card-header">
+                            <span class="card-icon suspension">Susp</span>
+                            <span class="card-trend positive">-0.4%</span>
+                        </div>
+                        <div class="card-value">2.1%</div>
+                        <div class="card-label">Suspension Rate</div>
+                        <div class="card-comparison">State Avg: 3.5%</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- School Comparison Table -->
+            <section class="table-section">
+                <div class="section-header">
+                    <h2 class="section-title">School-by-School Comparison</h2>
+                    <div class="table-legend">
+                        <span class="legend-item"><span class="status-dot green"></span> Above State Avg</span>
+                        <span class="legend-item"><span class="status-dot yellow"></span> At State Avg</span>
+                        <span class="legend-item"><span class="status-dot red"></span> Below State Avg</span>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>School</th>
+                                <th>State</th>
+                                <th>ELA</th>
+                                <th>Math</th>
+                                <th>Graduation</th>
+                                <th>Chronic Absent.</th>
+                                <th>College/Career</th>
+                                <th>Suspension</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="school-name">Summit Prep</td>
+                                <td><span class="state-badge ca">CA</span></td>
+                                <td><span class="metric green">58.3%</span></td>
+                                <td><span class="metric green">42.1%</span></td>
+                                <td><span class="metric green">96.2%</span></td>
+                                <td><span class="metric green">10.2%</span></td>
+                                <td><span class="metric green">72.4%</span></td>
+                                <td><span class="metric green">1.8%</span></td>
+                            </tr>
+                            <tr>
+                                <td class="school-name">Summit Shasta</td>
+                                <td><span class="state-badge ca">CA</span></td>
+                                <td><span class="metric green">52.7%</span></td>
+                                <td><span class="metric green">36.8%</span></td>
+                                <td><span class="metric green">93.1%</span></td>
+                                <td><span class="metric green">14.1%</span></td>
+                                <td><span class="metric green">65.2%</span></td>
+                                <td><span class="metric green">2.3%</span></td>
+                            </tr>
+                            <tr>
+                                <td class="school-name">Summit Tahoma</td>
+                                <td><span class="state-badge ca">CA</span></td>
+                                <td><span class="metric green">55.1%</span></td>
+                                <td><span class="metric green">39.4%</span></td>
+                                <td><span class="metric green">94.8%</span></td>
+                                <td><span class="metric green">11.8%</span></td>
+                                <td><span class="metric green">68.9%</span></td>
+                                <td><span class="metric green">2.0%</span></td>
+                            </tr>
+                            <tr>
+                                <td class="school-name">Summit K2</td>
+                                <td><span class="state-badge ca">CA</span></td>
+                                <td><span class="metric yellow">48.2%</span></td>
+                                <td><span class="metric yellow">34.2%</span></td>
+                                <td><span class="metric green">92.4%</span></td>
+                                <td><span class="metric yellow">16.3%</span></td>
+                                <td><span class="metric green">61.8%</span></td>
+                                <td><span class="metric green">2.5%</span></td>
+                            </tr>
+                            <tr>
+                                <td class="school-name">Summit Tamalpais</td>
+                                <td><span class="state-badge ca">CA</span></td>
+                                <td><span class="metric green">56.8%</span></td>
+                                <td><span class="metric green">41.3%</span></td>
+                                <td><span class="metric green">95.1%</span></td>
+                                <td><span class="metric green">9.7%</span></td>
+                                <td><span class="metric green">70.1%</span></td>
+                                <td><span class="metric green">1.6%</span></td>
+                            </tr>
+                            <tr class="wa-school">
+                                <td class="school-name">Summit Atlas</td>
+                                <td><span class="state-badge wa">WA</span></td>
+                                <td><span class="metric green">53.4%</span></td>
+                                <td><span class="metric green">38.9%</span></td>
+                                <td><span class="metric green">93.7%</span></td>
+                                <td><span class="metric green">13.2%</span></td>
+                                <td><span class="metric-na">N/A</span></td>
+                                <td><span class="metric green">2.4%</span></td>
+                            </tr>
+                            <tr class="wa-school">
+                                <td class="school-name">Summit Sierra</td>
+                                <td><span class="state-badge wa">WA</span></td>
+                                <td><span class="metric green">54.9%</span></td>
+                                <td><span class="metric green">37.6%</span></td>
+                                <td><span class="metric green">94.2%</span></td>
+                                <td><span class="metric green">11.9%</span></td>
+                                <td><span class="metric-na">N/A</span></td>
+                                <td><span class="metric green">2.1%</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="table-footnote">
+                    * Washington schools use OSPI Report Card metrics. College/Career indicator not applicable for WA schools.
+                </div>
+            </section>
+
+            <!-- Student Group Breakdown -->
+            <section class="breakdown-section">
+                <h2 class="section-title">Student Group Performance (Network-Wide)</h2>
+                <div class="breakdown-grid">
+                    <div class="breakdown-card">
+                        <h3 class="breakdown-title">ELA by Student Group</h3>
+                        <div class="breakdown-bars">
+                            <div class="bar-row">
+                                <span class="bar-label">All Students</span>
+                                <div class="bar-container">
+                                    <div class="bar" style="width: 54.2%"></div>
+                                </div>
+                                <span class="bar-value">54.2%</span>
+                            </div>
+                            <div class="bar-row">
+                                <span class="bar-label">Hispanic/Latino</span>
+                                <div class="bar-container">
+                                    <div class="bar" style="width: 48.1%"></div>
+                                </div>
+                                <span class="bar-value">48.1%</span>
+                            </div>
+                            <div class="bar-row">
+                                <span class="bar-label">English Learners</span>
+                                <div class="bar-container">
+                                    <div class="bar" style="width: 32.4%"></div>
+                                </div>
+                                <span class="bar-value">32.4%</span>
+                            </div>
+                            <div class="bar-row">
+                                <span class="bar-label">Econ. Disadvantaged</span>
+                                <div class="bar-container">
+                                    <div class="bar" style="width: 45.8%"></div>
+                                </div>
+                                <span class="bar-value">45.8%</span>
+                            </div>
+                            <div class="bar-row">
+                                <span class="bar-label">Students w/ Disabilities</span>
+                                <div class="bar-container">
+                                    <div class="bar" style="width: 24.3%"></div>
+                                </div>
+                                <span class="bar-value">24.3%</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="breakdown-card">
+                        <h3 class="breakdown-title">Math by Student Group</h3>
+                        <div class="breakdown-bars">
+                            <div class="bar-row">
+                                <span class="bar-label">All Students</span>
+                                <div class="bar-container">
+                                    <div class="bar math-bar" style="width: 38.7%"></div>
+                                </div>
+                                <span class="bar-value">38.7%</span>
+                            </div>
+                            <div class="bar-row">
+                                <span class="bar-label">Hispanic/Latino</span>
+                                <div class="bar-container">
+                                    <div class="bar math-bar" style="width: 31.2%"></div>
+                                </div>
+                                <span class="bar-value">31.2%</span>
+                            </div>
+                            <div class="bar-row">
+                                <span class="bar-label">English Learners</span>
+                                <div class="bar-container">
+                                    <div class="bar math-bar" style="width: 22.8%"></div>
+                                </div>
+                                <span class="bar-value">22.8%</span>
+                            </div>
+                            <div class="bar-row">
+                                <span class="bar-label">Econ. Disadvantaged</span>
+                                <div class="bar-container">
+                                    <div class="bar math-bar" style="width: 33.1%"></div>
+                                </div>
+                                <span class="bar-value">33.1%</span>
+                            </div>
+                            <div class="bar-row">
+                                <span class="bar-label">Students w/ Disabilities</span>
+                                <div class="bar-container">
+                                    <div class="bar math-bar" style="width: 16.7%"></div>
+                                </div>
+                                <span class="bar-value">16.7%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Priorities & Initiatives View -->
+        <div id="initiativesView" class="dashboard-view">
+            <header class="page-header">
+                <div class="header-content">
+                    <h1>Priorities & Initiatives Dashboard</h1>
+                    <p class="header-subtitle">Leading indicators for Math Outcomes, Recruitment, and CNS Fundamentals</p>
+                </div>
+                <div class="header-actions">
+                    <select id="periodSelect" class="year-select">
+                        <option value="current">Current (Exp 3)</option>
+                        <option value="exp2">Expedition 2</option>
+                        <option value="exp1">Expedition 1</option>
+                    </select>
+                    <button class="btn-export">Export Report</button>
+                </div>
+            </header>
+
+            <!-- Initiative Tabs -->
+            <div class="initiative-tabs">
+                <button class="tab-btn active" data-tab="math">
+                    <span class="tab-icon">📐</span>
+                    Math Outcomes
+                </button>
+                <button class="tab-btn" data-tab="recruitment">
+                    <span class="tab-icon">📋</span>
+                    Recruitment
+                </button>
+                <button class="tab-btn" data-tab="cns">
+                    <span class="tab-icon">🎓</span>
+                    CNS Fundamentals
+                </button>
+            </div>
+
+            <!-- Math Outcomes Tab Content -->
+            <div id="mathTab" class="tab-content active">
+                <section class="initiative-summary">
+                    <div class="initiative-header">
+                        <div class="initiative-info">
+                            <h2>Math Outcomes</h2>
+                            <p>Significantly improve student outcomes in math in every Summit school</p>
+                        </div>
+                        <div class="initiative-status on-track">
+                            <span class="status-indicator"></span>
+                            On Track
+                        </div>
+                    </div>
+                </section>
+
+                <div class="metrics-grid">
+                    <!-- Coaching Metrics -->
+                    <div class="metric-card large">
+                        <div class="metric-header">
+                            <h3>Coaching Meetings Progress</h3>
+                            <span class="metric-target">Target: 20 per teacher/year</span>
+                        </div>
+                        <div class="coaching-progress">
+                            <div class="progress-ring-container">
+                                <svg class="progress-ring" viewBox="0 0 120 120">
+                                    <circle class="progress-ring-bg" cx="60" cy="60" r="52"/>
+                                    <circle class="progress-ring-fill" cx="60" cy="60" r="52"
+                                            stroke-dasharray="327" stroke-dashoffset="98"/>
+                                </svg>
+                                <div class="progress-ring-text">
+                                    <span class="ring-value">14</span>
+                                    <span class="ring-label">Avg per teacher</span>
+                                </div>
+                            </div>
+                            <div class="progress-details">
+                                <div class="detail-row">
+                                    <span class="detail-label">Network Average</span>
+                                    <span class="detail-value">14 / 20</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span class="detail-label">Teachers at 15+</span>
+                                    <span class="detail-value good">78%</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span class="detail-label">Teachers below 10</span>
+                                    <span class="detail-value warning">12%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- IM Rubric Scores -->
+                    <div class="metric-card">
+                        <div class="metric-header">
+                            <h3>IM Rubric Observation Scores</h3>
+                            <span class="metric-period">Latest cycle</span>
+                        </div>
+                        <div class="rubric-scores">
+                            <div class="score-item">
+                                <span class="score-label">Problem-Based Learning</span>
+                                <div class="score-bar-container">
+                                    <div class="score-bar" style="width: 72%"></div>
+                                </div>
+                                <span class="score-value">3.6 / 5</span>
+                            </div>
+                            <div class="score-item">
+                                <span class="score-label">Student Discourse</span>
+                                <div class="score-bar-container">
+                                    <div class="score-bar" style="width: 64%"></div>
+                                </div>
+                                <span class="score-value">3.2 / 5</span>
+                            </div>
+                            <div class="score-item">
+                                <span class="score-label">Curriculum Fidelity</span>
+                                <div class="score-bar-container">
+                                    <div class="score-bar" style="width: 80%"></div>
+                                </div>
+                                <span class="score-value">4.0 / 5</span>
+                            </div>
+                            <div class="score-item">
+                                <span class="score-label">Differentiation</span>
+                                <div class="score-bar-container">
+                                    <div class="score-bar" style="width: 58%"></div>
+                                </div>
+                                <span class="score-value">2.9 / 5</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pacing Guide Adherence -->
+                    <div class="metric-card">
+                        <div class="metric-header">
+                            <h3>Pacing Guide Adherence</h3>
+                            <span class="metric-period">By school</span>
+                        </div>
+                        <div class="pacing-list">
+                            <div class="pacing-item">
+                                <span class="school-label">Summit Prep</span>
+                                <span class="pacing-status on-pace">On Pace</span>
+                            </div>
+                            <div class="pacing-item">
+                                <span class="school-label">Summit Shasta</span>
+                                <span class="pacing-status on-pace">On Pace</span>
+                            </div>
+                            <div class="pacing-item">
+                                <span class="school-label">Summit Tahoma</span>
+                                <span class="pacing-status behind">1 unit behind</span>
+                            </div>
+                            <div class="pacing-item">
+                                <span class="school-label">Summit K2</span>
+                                <span class="pacing-status on-pace">On Pace</span>
+                            </div>
+                            <div class="pacing-item">
+                                <span class="school-label">Summit Tamalpais</span>
+                                <span class="pacing-status on-pace">On Pace</span>
+                            </div>
+                            <div class="pacing-item">
+                                <span class="school-label">Summit Atlas</span>
+                                <span class="pacing-status behind">1 unit behind</span>
+                            </div>
+                            <div class="pacing-item">
+                                <span class="school-label">Summit Sierra</span>
+                                <span class="pacing-status on-pace">On Pace</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Unit Assessment Results -->
+                    <div class="metric-card large">
+                        <div class="metric-header">
+                            <h3>On-Grade Level Results by Unit</h3>
+                            <span class="metric-period">% students at grade level</span>
+                        </div>
+                        <div class="unit-chart">
+                            <div class="chart-bars">
+                                <div class="chart-bar-group">
+                                    <div class="chart-bar" style="height: 45%"></div>
+                                    <span class="chart-label">Unit 1</span>
+                                    <span class="chart-value">45%</span>
+                                </div>
+                                <div class="chart-bar-group">
+                                    <div class="chart-bar" style="height: 48%"></div>
+                                    <span class="chart-label">Unit 2</span>
+                                    <span class="chart-value">48%</span>
+                                </div>
+                                <div class="chart-bar-group">
+                                    <div class="chart-bar" style="height: 52%"></div>
+                                    <span class="chart-label">Unit 3</span>
+                                    <span class="chart-value">52%</span>
+                                </div>
+                                <div class="chart-bar-group">
+                                    <div class="chart-bar" style="height: 49%"></div>
+                                    <span class="chart-label">Unit 4</span>
+                                    <span class="chart-value">49%</span>
+                                </div>
+                                <div class="chart-bar-group">
+                                    <div class="chart-bar" style="height: 55%"></div>
+                                    <span class="chart-label">Unit 5</span>
+                                    <span class="chart-value">55%</span>
+                                </div>
+                                <div class="chart-bar-group current">
+                                    <div class="chart-bar" style="height: 58%"></div>
+                                    <span class="chart-label">Unit 6</span>
+                                    <span class="chart-value">58%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- School Comparison for Math -->
+                <section class="school-comparison">
+                    <h3 class="comparison-title">Math Leading Indicators by School</h3>
+                    <div class="comparison-table-container">
+                        <table class="comparison-table">
+                            <thead>
+                                <tr>
+                                    <th>School</th>
+                                    <th>Coaching Mtgs (Avg)</th>
+                                    <th>IM Rubric (Avg)</th>
+                                    <th>Pacing</th>
+                                    <th>On-Grade %</th>
+                                    <th>Trend</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Summit Prep</td>
+                                    <td><span class="cell-good">16</span></td>
+                                    <td>3.7</td>
+                                    <td><span class="status-badge green">On Pace</span></td>
+                                    <td>62%</td>
+                                    <td><span class="trend-up">↑</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Summit Shasta</td>
+                                    <td><span class="cell-good">14</span></td>
+                                    <td>3.4</td>
+                                    <td><span class="status-badge green">On Pace</span></td>
+                                    <td>55%</td>
+                                    <td><span class="trend-up">↑</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Summit Tahoma</td>
+                                    <td><span class="cell-warning">11</span></td>
+                                    <td>3.2</td>
+                                    <td><span class="status-badge yellow">Behind</span></td>
+                                    <td>51%</td>
+                                    <td><span class="trend-flat">→</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Summit K2</td>
+                                    <td><span class="cell-good">15</span></td>
+                                    <td>3.3</td>
+                                    <td><span class="status-badge green">On Pace</span></td>
+                                    <td>48%</td>
+                                    <td><span class="trend-up">↑</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Summit Tamalpais</td>
+                                    <td><span class="cell-good">17</span></td>
+                                    <td>3.8</td>
+                                    <td><span class="status-badge green">On Pace</span></td>
+                                    <td>64%</td>
+                                    <td><span class="trend-up">↑</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Summit Atlas</td>
+                                    <td><span class="cell-warning">12</span></td>
+                                    <td>3.1</td>
+                                    <td><span class="status-badge yellow">Behind</span></td>
+                                    <td>52%</td>
+                                    <td><span class="trend-flat">→</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Summit Sierra</td>
+                                    <td><span class="cell-good">13</span></td>
+                                    <td>3.5</td>
+                                    <td><span class="status-badge green">On Pace</span></td>
+                                    <td>56%</td>
+                                    <td><span class="trend-up">↑</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Recruitment Tab Content -->
+            <div id="recruitmentTab" class="tab-content">
+                <section class="initiative-summary">
+                    <div class="initiative-header">
+                        <div class="initiative-info">
+                            <h2>Recruitment</h2>
+                            <p>Implement recruitment playbook best practices and meet enrollment targets</p>
+                        </div>
+                        <div class="initiative-status needs-attention">
+                            <span class="status-indicator"></span>
+                            Needs Attention
+                        </div>
+                    </div>
+                </section>
+
+                <div class="metrics-grid">
+                    <!-- ITE Progress -->
+                    <div class="metric-card large">
+                        <div class="metric-header">
+                            <h3>Intent to Enroll (ITE) Progress</h3>
+                            <span class="metric-target">Network-wide targets</span>
+                        </div>
+                        <div class="ite-progress">
+                            <div class="ite-funnel">
+                                <div class="funnel-stage">
+                                    <div class="funnel-bar" style="width: 100%">
+                                        <span class="funnel-label">Leads</span>
+                                        <span class="funnel-count">2,847</span>
+                                    </div>
+                                </div>
+                                <div class="funnel-stage">
+                                    <div class="funnel-bar" style="width: 68%">
+                                        <span class="funnel-label">Applications</span>
+                                        <span class="funnel-count">1,936</span>
+                                    </div>
+                                </div>
+                                <div class="funnel-stage">
+                                    <div class="funnel-bar" style="width: 52%">
+                                        <span class="funnel-label">ITEs Submitted</span>
+                                        <span class="funnel-count">1,480</span>
+                                    </div>
+                                </div>
+                                <div class="funnel-stage">
+                                    <div class="funnel-bar target" style="width: 45%">
+                                        <span class="funnel-label">ITE Target</span>
+                                        <span class="funnel-count">1,750</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="ite-summary">
+                                <div class="ite-stat">
+                                    <span class="stat-value warning">84.6%</span>
+                                    <span class="stat-label">of ITE Target</span>
+                                </div>
+                                <div class="ite-stat">
+                                    <span class="stat-value">68%</span>
+                                    <span class="stat-label">Lead → App Rate</span>
+                                </div>
+                                <div class="ite-stat">
+                                    <span class="stat-value">76%</span>
+                                    <span class="stat-label">App → ITE Rate</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Playbook Milestones -->
+                    <div class="metric-card">
+                        <div class="metric-header">
+                            <h3>Playbook Milestone Completion</h3>
+                            <span class="metric-period">March milestones</span>
+                        </div>
+                        <div class="milestone-list">
+                            <div class="milestone-item complete">
+                                <span class="milestone-check">✓</span>
+                                <span class="milestone-text">Spring Open House scheduled</span>
+                            </div>
+                            <div class="milestone-item complete">
+                                <span class="milestone-check">✓</span>
+                                <span class="milestone-text">Community events registered (3+)</span>
+                            </div>
+                            <div class="milestone-item in-progress">
+                                <span class="milestone-check">◐</span>
+                                <span class="milestone-text">48hr lead follow-up compliance</span>
+                            </div>
+                            <div class="milestone-item incomplete">
+                                <span class="milestone-check">○</span>
+                                <span class="milestone-text">Social media campaign launched</span>
+                            </div>
+                            <div class="milestone-item incomplete">
+                                <span class="milestone-check">○</span>
+                                <span class="milestone-text">Partner school visits completed</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Lead Sources -->
+                    <div class="metric-card">
+                        <div class="metric-header">
+                            <h3>Lead Sources</h3>
+                            <span class="metric-period">This enrollment cycle</span>
+                        </div>
+                        <div class="source-chart">
+                            <div class="source-row">
+                                <span class="source-label">Word of Mouth</span>
+                                <div class="source-bar-container">
+                                    <div class="source-bar" style="width: 35%"></div>
+                                </div>
+                                <span class="source-value">35%</span>
+                            </div>
+                            <div class="source-row">
+                                <span class="source-label">School Website</span>
+                                <div class="source-bar-container">
+                                    <div class="source-bar" style="width: 28%"></div>
+                                </div>
+                                <span class="source-value">28%</span>
+                            </div>
+                            <div class="source-row">
+                                <span class="source-label">Community Events</span>
+                                <div class="source-bar-container">
+                                    <div class="source-bar" style="width: 18%"></div>
+                                </div>
+                                <span class="source-value">18%</span>
+                            </div>
+                            <div class="source-row">
+                                <span class="source-label">Social Media</span>
+                                <div class="source-bar-container">
+                                    <div class="source-bar" style="width: 12%"></div>
+                                </div>
+                                <span class="source-value">12%</span>
+                            </div>
+                            <div class="source-row">
+                                <span class="source-label">Other</span>
+                                <div class="source-bar-container">
+                                    <div class="source-bar" style="width: 7%"></div>
+                                </div>
+                                <span class="source-value">7%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- School ITE Table -->
+                <section class="school-comparison">
+                    <h3 class="comparison-title">ITE Progress by School</h3>
+                    <div class="comparison-table-container">
+                        <table class="comparison-table">
+                            <thead>
+                                <tr>
+                                    <th>School</th>
+                                    <th>ITE Target</th>
+                                    <th>Current ITEs</th>
+                                    <th>% to Target</th>
+                                    <th>Playbook Compliance</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Summit Prep</td>
+                                    <td>280</td>
+                                    <td>256</td>
+                                    <td><span class="cell-good">91%</span></td>
+                                    <td>4/5</td>
+                                    <td><span class="status-badge green">On Track</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Summit Shasta</td>
+                                    <td>240</td>
+                                    <td>198</td>
+                                    <td><span class="cell-warning">83%</span></td>
+                                    <td>3/5</td>
+                                    <td><span class="status-badge yellow">Monitor</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Summit Tahoma</td>
+                                    <td>260</td>
+                                    <td>241</td>
+                                    <td><span class="cell-good">93%</span></td>
+                                    <td>5/5</td>
+                                    <td><span class="status-badge green">On Track</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Summit K2</td>
+                                    <td>220</td>
+                                    <td>165</td>
+                                    <td><span class="cell-danger">75%</span></td>
+                                    <td>2/5</td>
+                                    <td><span class="status-badge red">At Risk</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Summit Tamalpais</td>
+                                    <td>250</td>
+                                    <td>228</td>
+                                    <td><span class="cell-good">91%</span></td>
+                                    <td>4/5</td>
+                                    <td><span class="status-badge green">On Track</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Summit Atlas</td>
+                                    <td>260</td>
+                                    <td>208</td>
+                                    <td><span class="cell-warning">80%</span></td>
+                                    <td>3/5</td>
+                                    <td><span class="status-badge yellow">Monitor</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Summit Sierra</td>
+                                    <td>240</td>
+                                    <td>184</td>
+                                    <td><span class="cell-warning">77%</span></td>
+                                    <td>3/5</td>
+                                    <td><span class="status-badge yellow">Monitor</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+
+            <!-- CNS Fundamentals Tab Content -->
+            <div id="cnsTab" class="tab-content">
+                <section class="initiative-summary">
+                    <div class="initiative-header">
+                        <div class="initiative-info">
+                            <h2>CNS Fundamentals</h2>
+                            <p>Every senior supported to make informed, actionable postsecondary decisions</p>
+                        </div>
+                        <div class="initiative-status on-track">
+                            <span class="status-indicator"></span>
+                            On Track
+                        </div>
+                    </div>
+                </section>
+
+                <div class="metrics-grid">
+                    <!-- CNS Key Metrics -->
+                    <div class="metric-card">
+                        <div class="metric-header">
+                            <h3>Oral Defense Completion</h3>
+                            <span class="metric-target">Seniors with completed defense</span>
+                        </div>
+                        <div class="big-number-container">
+                            <div class="big-number">87%</div>
+                            <div class="big-number-context">
+                                <span class="context-item">412 of 474 seniors</span>
+                                <span class="context-trend positive">↑ 12% from last month</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="metric-header">
+                            <h3>4-Year College Acceptance</h3>
+                            <span class="metric-target">Seniors accepted to 1+ four-year</span>
+                        </div>
+                        <div class="big-number-container">
+                            <div class="big-number">94%</div>
+                            <div class="big-number-context">
+                                <span class="context-item">446 of 474 seniors</span>
+                                <span class="context-trend positive">Target: 100%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="metric-header">
+                            <h3>Financial Aid Completion</h3>
+                            <span class="metric-target">FAFSA/CADAA/WASFA submitted</span>
+                        </div>
+                        <div class="big-number-container">
+                            <div class="big-number">78%</div>
+                            <div class="big-number-context">
+                                <span class="context-item">370 of 474 seniors</span>
+                                <span class="context-trend warning">104 remaining</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PLP Completion -->
+                    <div class="metric-card large">
+                        <div class="metric-header">
+                            <h3>PLP Meeting Completion</h3>
+                            <span class="metric-target">Fall PLPs by grade level</span>
+                        </div>
+                        <div class="plp-grid">
+                            <div class="plp-grade">
+                                <span class="grade-label">9th Grade</span>
+                                <div class="grade-progress">
+                                    <div class="grade-bar" style="width: 96%"></div>
+                                </div>
+                                <span class="grade-value">96%</span>
+                            </div>
+                            <div class="plp-grade">
+                                <span class="grade-label">10th Grade</span>
+                                <div class="grade-progress">
+                                    <div class="grade-bar" style="width: 94%"></div>
+                                </div>
+                                <span class="grade-value">94%</span>
+                            </div>
+                            <div class="plp-grade">
+                                <span class="grade-label">11th Grade</span>
+                                <div class="grade-progress">
+                                    <div class="grade-bar" style="width: 91%"></div>
+                                </div>
+                                <span class="grade-value">91%</span>
+                            </div>
+                            <div class="plp-grade">
+                                <span class="grade-label">12th Grade</span>
+                                <div class="grade-progress">
+                                    <div class="grade-bar" style="width: 100%"></div>
+                                </div>
+                                <span class="grade-value">100%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Webinar Completion -->
+                    <div class="metric-card">
+                        <div class="metric-header">
+                            <h3>Senior Webinar Completion</h3>
+                            <span class="metric-period">By webinar</span>
+                        </div>
+                        <div class="webinar-list">
+                            <div class="webinar-item">
+                                <span class="webinar-name">College List Building</span>
+                                <span class="webinar-rate complete">98%</span>
+                            </div>
+                            <div class="webinar-item">
+                                <span class="webinar-name">Application Strategy</span>
+                                <span class="webinar-rate complete">96%</span>
+                            </div>
+                            <div class="webinar-item">
+                                <span class="webinar-name">Financial Aid 101</span>
+                                <span class="webinar-rate complete">94%</span>
+                            </div>
+                            <div class="webinar-item">
+                                <span class="webinar-name">Decision Making</span>
+                                <span class="webinar-rate in-progress">82%</span>
+                            </div>
+                            <div class="webinar-item">
+                                <span class="webinar-name">Transition Planning</span>
+                                <span class="webinar-rate upcoming">—</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Guaranteed Admission -->
+                    <div class="metric-card">
+                        <div class="metric-header">
+                            <h3>Guaranteed Admission Apps</h3>
+                            <span class="metric-period">Menlo (CA) / WAGAP+PLU (WA)</span>
+                        </div>
+                        <div class="admission-stats">
+                            <div class="admission-row">
+                                <span class="admission-label">CA Seniors → Menlo</span>
+                                <div class="admission-bar-container">
+                                    <div class="admission-bar" style="width: 88%"></div>
+                                </div>
+                                <span class="admission-value">88%</span>
+                            </div>
+                            <div class="admission-row">
+                                <span class="admission-label">WA Seniors → WAGAP/PLU</span>
+                                <div class="admission-bar-container">
+                                    <div class="admission-bar" style="width: 91%"></div>
+                                </div>
+                                <span class="admission-value">91%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CNS School Table -->
+                <section class="school-comparison">
+                    <h3 class="comparison-title">CNS Progress by School</h3>
+                    <div class="comparison-table-container">
+                        <table class="comparison-table">
+                            <thead>
+                                <tr>
+                                    <th>School</th>
+                                    <th>Seniors</th>
+                                    <th>Oral Defense</th>
+                                    <th>4-Year Accept</th>
+                                    <th>Fin Aid</th>
+                                    <th>Fall PLP</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Summit Prep</td>
+                                    <td>82</td>
+                                    <td><span class="cell-good">91%</span></td>
+                                    <td><span class="cell-good">96%</span></td>
+                                    <td><span class="cell-good">84%</span></td>
+                                    <td><span class="cell-good">100%</span></td>
+                                    <td><span class="status-badge green">On Track</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Summit Shasta</td>
+                                    <td>68</td>
+                                    <td><span class="cell-good">88%</span></td>
+                                    <td><span class="cell-good">94%</span></td>
+                                    <td><span class="cell-warning">76%</span></td>
+                                    <td><span class="cell-good">98%</span></td>
+                                    <td><span class="status-badge green">On Track</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Summit Tahoma</td>
+                                    <td>74</td>
+                                    <td><span class="cell-good">85%</span></td>
+                                    <td><span class="cell-good">93%</span></td>
+                                    <td><span class="cell-warning">74%</span></td>
+                                    <td><span class="cell-good">97%</span></td>
+                                    <td><span class="status-badge green">On Track</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Summit K2</td>
+                                    <td>58</td>
+                                    <td><span class="cell-warning">79%</span></td>
+                                    <td><span class="cell-good">91%</span></td>
+                                    <td><span class="cell-danger">68%</span></td>
+                                    <td><span class="cell-good">95%</span></td>
+                                    <td><span class="status-badge yellow">Monitor</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Summit Tamalpais</td>
+                                    <td>71</td>
+                                    <td><span class="cell-good">92%</span></td>
+                                    <td><span class="cell-good">97%</span></td>
+                                    <td><span class="cell-good">86%</span></td>
+                                    <td><span class="cell-good">100%</span></td>
+                                    <td><span class="status-badge green">On Track</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Summit Atlas</td>
+                                    <td>64</td>
+                                    <td><span class="cell-good">86%</span></td>
+                                    <td><span class="cell-good">92%</span></td>
+                                    <td><span class="cell-warning">78%</span></td>
+                                    <td><span class="cell-good">96%</span></td>
+                                    <td><span class="status-badge green">On Track</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Summit Sierra</td>
+                                    <td>57</td>
+                                    <td><span class="cell-good">88%</span></td>
+                                    <td><span class="cell-good">95%</span></td>
+                                    <td><span class="cell-warning">77%</span></td>
+                                    <td><span class="cell-good">99%</span></td>
+                                    <td><span class="status-badge green">On Track</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
